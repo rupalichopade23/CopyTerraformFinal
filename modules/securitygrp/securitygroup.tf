@@ -36,6 +36,16 @@ resource "aws_security_group_rule" "inbound_http" {
   source_security_group_id = aws_security_group.albsg.id
   type                     = "ingress"
 }
+
+resource "aws_security_group_rule" "inbound_ssh" {
+  protocol          = "tcp"
+  security_group_id = aws_security_group.asgsg.id
+  description       = "ssh"
+  from_port         = 22
+  to_port           = 22
+  cidr_blocks       = ["0.0.0.0/0"]
+  type              = "ingress"
+}
 resource "aws_security_group_rule" "outbound_all" {
   protocol          = "-1"
   security_group_id = aws_security_group.asgsg.id
