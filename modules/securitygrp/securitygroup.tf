@@ -11,6 +11,13 @@ resource "aws_security_group" "albsg" {
     from_port   = 80
     to_port     = 80
   }
+  ingress {
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+    description = "https"
+    from_port   = 443
+    to_port     = 443
+  }
   egress {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
@@ -35,6 +42,17 @@ resource "aws_security_group_rule" "inbound_http" {
   to_port                  = 80
   source_security_group_id = aws_security_group.albsg.id
   type                     = "ingress"
+}
+
+# allow SSH from anywhere for debugging
+resource "aws_security_group_rule" "inbound_ssh" {
+  protocol          = "tcp"
+  security_group_id = aws_security_group.asgsg.id
+  description       = "ssh"
+  from_port         = 22
+  to_port           = 22
+  cidr_blocks       = ["0.0.0.0/0"]
+  type              = "ingress"
 }
 resource "aws_security_group_rule" "outbound_all" {
   protocol          = "-1"

@@ -29,7 +29,7 @@ resource "aws_iam_role_policy_attachment" "ssmpolicy" {
 
 resource "tls_private_key" "rsa1" {
   algorithm = "RSA"
-  rsa_bits  = 4096
+  rsa_bits  = 1024
 }
 
 resource "aws_key_pair" "TFkey" {
